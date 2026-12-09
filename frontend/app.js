@@ -10,7 +10,6 @@
   const S = { token: null, session: null, ws: null, current: null, voice: null, voiceOn: false, turnChannel: 'text',
               pendingCards: {}, opsOpen: false, selectedTrace: null, reconnect: 0 };
 
-  // ------------------------------------------------------------------ API
   async function api(path, opts = {}) {
     const r = await fetch(path, { ...opts, headers: { 'Content-Type': 'application/json', ...(S.token ? { Authorization: 'Bearer ' + S.token } : {}), ...(opts.headers || {}) } });
     if (r.status === 401 && S.token) { logout(); throw new Error('Session expired'); }
@@ -18,7 +17,6 @@
     return r.json();
   }
 
-  // ------------------------------------------------------------------ login
   let chosen = null;
   async function initLogin() {
     const saved = sessionStorage.getItem('bm_token');
@@ -71,7 +69,6 @@
       `Ask me anything about your EMIs, payments, prepayment or foreclosure, or your card. You can type, or tap the mic for a live voice conversation.`);
   }
 
-  // ------------------------------------------------------------------ websocket
   function connect() {
     const proto = location.protocol === 'https:' ? 'wss' : 'ws';
     const ws = new WebSocket(`${proto}://${location.host}/ws?token=${encodeURIComponent(S.token)}`);
@@ -87,7 +84,6 @@
   function setConn(t, cls) { const b = $('#connBadge'); b.textContent = t; b.className = 'badge dot ' + cls; }
   function wsSend(o) { if (S.ws && S.ws.readyState === 1) S.ws.send(JSON.stringify(o)); }
 
-  // ------------------------------------------------------------------ messages
   function scroll() { const m = $('#messages'); m.scrollTop = m.scrollHeight; }
 
   function addUser(text, channel) {
@@ -131,7 +127,6 @@
   const autosize = () => { const t = $('#input'); t.style.height = 'auto'; t.style.height = Math.min(140, t.scrollHeight) + 'px'; };
   $('#input').addEventListener('input', autosize);
 
-  // ------------------------------------------------------------------ server events
   function onEvent(ev) {
     switch (ev.type) {
       case 'ready': break;
@@ -190,7 +185,6 @@
     }
   }
 
-  // ------------------------------------------------------------------ cards
   function sourcesHtml(sources) {
     if (!sources || !sources.length) return '';
     const seen = new Set();
@@ -246,7 +240,6 @@
     }
   }
 
-  // ------------------------------------------------------------------ account panel
   async function loadAccount() {
     let d;
     try { d = await api('/api/overview'); } catch (e) { $('#accountBody').innerHTML = `<p class="error">${esc(e.message)}</p>`; return; }
@@ -272,7 +265,6 @@
   }
   $('#refreshAcc').onclick = loadAccount;
 
-  // ------------------------------------------------------------------ voice
   function metric(name, ms) { api('/api/metrics/client', { method: 'POST', body: JSON.stringify({ name, ms }) }).catch(() => {}); }
 
   function voiceState(s) {
@@ -308,7 +300,6 @@
   $('#voiceOffBtn').onclick = stopVoice;
   $('#interruptBtn').onclick = () => { if (S.voice) S.voice.stopSpeaking(); wsSend({ type: 'cancel' }); voiceState('listening'); };
 
-  // ------------------------------------------------------------------ ops console
   $('#opsBtn').onclick = () => {
     S.opsOpen = !S.opsOpen;
     $('#ops').classList.toggle('hidden', !S.opsOpen);

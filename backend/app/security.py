@@ -1,16 +1,3 @@
-"""Customer authentication and authorisation.
-
-PoC flow: choose a demo customer + OTP -> short-lived HS256 JWT bound to a server-side session.
-Controls that matter in production and are already enforced here:
-  * identity comes only from the verified token; tools never accept a customer id from the model
-  * every backend call carries X-Customer-Id and systems enforce record ownership (403 otherwise)
-  * scopes gate tools/actions (account:read, service:write)
-  * side-effecting actions require explicit customer confirmation, expire after 5 minutes and are
-    idempotent and audited
-  * PII is masked at source (CRM) and redacted from traces/logs
-  * per-session message rate limiting
-Production: replace OTP stub with the bank's IdP (OIDC/SAML SSO), RS256/JWKS, mTLS to systems.
-"""
 from __future__ import annotations
 
 import time

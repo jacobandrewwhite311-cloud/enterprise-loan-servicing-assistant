@@ -1,4 +1,3 @@
-"""HTTP + WebSocket gateway for the Meridian Finance AI servicing PoC (built on the Blue Machines platform)."""
 from __future__ import annotations
 
 import asyncio
@@ -32,7 +31,6 @@ FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
 app = FastAPI(title="Blue Machines - Meridian Finance AI Servicing PoC", version="1.0")
 app.mount("/systems", systems_app)          # browsable: /systems/docs
 
-# ------------------------------------------------------------------ platform wiring (config, not code)
 CONNECTORS = [
     ConnectorConfig("crm", timeout_s=1.5, retries=2, cache_ttl_s=300),
     ConnectorConfig("lms", timeout_s=2.0, retries=2, cache_ttl_s=30),
@@ -69,7 +67,6 @@ def current_session(claims: dict = Depends(security.bearer)) -> Session:
     return s
 
 
-# ------------------------------------------------------------------ auth & session
 @app.get("/api/demo/customers")
 def demo_customers():
     return {"customers": DEMO_CUSTOMERS, "otp_hint": "Demo OTP: " + settings.demo_otp}
@@ -172,7 +169,6 @@ async def document(doc_id: str, token: str):
     return r.data
 
 
-# ------------------------------------------------------------------ realtime conversation channel
 @app.websocket("/ws")
 async def ws_endpoint(ws: WebSocket, token: str = ""):
     try:
@@ -236,7 +232,6 @@ async def ws_endpoint(ws: WebSocket, token: str = ""):
         send_task.cancel()
 
 
-# ------------------------------------------------------------------ ops / observability
 @app.get("/api/metrics", dependencies=[Depends(security.ops_guard)])
 def get_metrics():
     return {**metrics.snapshot(), "sessions": sessions.count(), "engine": effective_engine()}

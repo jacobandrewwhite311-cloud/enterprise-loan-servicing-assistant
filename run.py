@@ -1,5 +1,3 @@
-"""Start the PoC:  python run.py  [--port 8000]  ->  http://localhost:8000"""
-
 import argparse
 import os
 import sys
