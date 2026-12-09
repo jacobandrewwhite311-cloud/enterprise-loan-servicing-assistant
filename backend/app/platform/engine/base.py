@@ -21,7 +21,7 @@ class TurnContext:
 
 
 class LLMUnavailable(Exception):
-
+    """Raised before any text reached the customer, so the turn can be served by the rules engine."""
 
 _SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z₹\"(*-])|\n+")
 

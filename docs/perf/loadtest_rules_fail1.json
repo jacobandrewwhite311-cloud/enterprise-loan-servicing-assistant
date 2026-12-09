@@ -1,0 +1,224 @@
+{
+  "engine": "rules",
+  "model": null,
+  "chaos": {
+    "failure_multiplier": 1.0,
+    "latency_multiplier": 1.0
+  },
+  "results": [
+    {
+      "concurrent_conversations": 1,
+      "turns": 5,
+      "conversation_errors": 0,
+      "wall_s": 4.0,
+      "turns_per_s": 1.2,
+      "first_text_ms": {
+        "p50": 94.5,
+        "p90": 559.3,
+        "p95": 559.3,
+        "p99": 559.3,
+        "mean": 209.4
+      },
+      "turn_total_ms": {
+        "p50": 94.5,
+        "p95": 559.3,
+        "p99": 559.3
+      },
+      "turns_with_a_failed_tool": 0,
+      "resilience": {
+        "retries": 0,
+        "retryable_errors": 0,
+        "calls_failed_after_retries": 0,
+        "stale_served": 0,
+        "cache_hits": 9,
+        "coalesced": 2
+      },
+      "backend_system_ms": {
+        "cards": {
+          "p50": 271.2,
+          "p95": 271.2,
+          "n": 1
+        },
+        "crm": {
+          "p50": 147.2,
+          "p95": 147.2,
+          "n": 1
+        },
+        "lms": {
+          "p50": 209.8,
+          "p95": 229.8,
+          "n": 3
+        },
+        "payments": {
+          "p50": 294.2,
+          "p95": 448.6,
+          "n": 2
+        },
+        "policy": {
+          "p50": 94.3,
+          "p95": 109.1,
+          "n": 5
+        }
+      },
+      "sample_errors": []
+    },
+    {
+      "concurrent_conversations": 100,
+      "turns": 500,
+      "conversation_errors": 0,
+      "wall_s": 12.1,
+      "turns_per_s": 41.2,
+      "first_text_ms": {
+        "p50": 178.7,
+        "p90": 603.5,
+        "p95": 2003.6,
+        "p99": 2392.0,
+        "mean": 338.2
+      },
+      "turn_total_ms": {
+        "p50": 178.7,
+        "p95": 2003.6,
+        "p99": 2392.0
+      },
+      "turns_with_a_failed_tool": 0,
+      "resilience": {
+        "retries": 28,
+        "retryable_errors": 28,
+        "calls_failed_after_retries": 0,
+        "stale_served": 0,
+        "cache_hits": 1544,
+        "coalesced": 101
+      },
+      "backend_system_ms": {
+        "cards": {
+          "p50": 179.0,
+          "p95": 385.6,
+          "n": 100
+        },
+        "crm": {
+          "p50": 117.6,
+          "p95": 279.3,
+          "n": 100
+        },
+        "lms": {
+          "p50": 230.3,
+          "p95": 1357.8,
+          "n": 300
+        },
+        "payments": {
+          "p50": 461.5,
+          "p95": 2345.9,
+          "n": 250
+        },
+        "policy": {
+          "p50": 78.5,
+          "p95": 108.8,
+          "n": 5
+        }
+      },
+      "sample_errors": []
+    },
+    {
+      "concurrent_conversations": 500,
+      "turns": 2500,
+      "conversation_errors": 0,
+      "wall_s": 14.9,
+      "turns_per_s": 167.6,
+      "first_text_ms": {
+        "p50": 177.5,
+        "p90": 1959.9,
+        "p95": 2363.9,
+        "p99": 3586.7,
+        "mean": 702.6
+      },
+      "turn_total_ms": {
+        "p50": 177.5,
+        "p95": 2363.9,
+        "p99": 3586.8
+      },
+      "turns_with_a_failed_tool": 0,
+      "resilience": {
+        "retries": 151,
+        "retryable_errors": 151,
+        "calls_failed_after_retries": 0,
+        "stale_served": 0,
+        "cache_hits": 7750,
+        "coalesced": 500
+      },
+      "backend_system_ms": {
+        "cards": {
+          "p50": 193.5,
+          "p95": 438.0,
+          "n": 500
+        },
+        "crm": {
+          "p50": 124.3,
+          "p95": 228.3,
+          "n": 500
+        },
+        "lms": {
+          "p50": 868.2,
+          "p95": 1886.4,
+          "n": 1500
+        },
+        "payments": {
+          "p50": 1153.3,
+          "p95": 2979.5,
+          "n": 1250
+        }
+      },
+      "sample_errors": []
+    },
+    {
+      "concurrent_conversations": 1000,
+      "turns": 5000,
+      "conversation_errors": 0,
+      "wall_s": 27.7,
+      "turns_per_s": 180.2,
+      "first_text_ms": {
+        "p50": 662.9,
+        "p90": 4977.0,
+        "p95": 5439.1,
+        "p99": 7973.7,
+        "mean": 1921.3
+      },
+      "turn_total_ms": {
+        "p50": 667.0,
+        "p95": 5439.1,
+        "p99": 7973.7
+      },
+      "turns_with_a_failed_tool": 3,
+      "resilience": {
+        "retries": 281,
+        "retryable_errors": 284,
+        "calls_failed_after_retries": 3,
+        "stale_served": 0,
+        "cache_hits": 15495,
+        "coalesced": 1000
+      },
+      "backend_system_ms": {
+        "cards": {
+          "p50": 206.3,
+          "p95": 401.9,
+          "n": 1000
+        },
+        "crm": {
+          "p50": 126.4,
+          "p95": 272.7,
+          "n": 1000
+        },
+        "lms": {
+          "p50": 3030.0,
+          "p95": 4835.3,
+          "n": 3000
+        },
+        "payments": {
+          "p50": 2826.8,
+          "p95": 5797.5,
+          "n": 2497
+        }
+      },
+      "sample_errors": []
+    }
+  ]
+}
