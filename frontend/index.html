@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meridian Finance · AI Assistant (Blue Machines)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%2216%22 fill=%22%2316283a%22/%3E%3Ctext x=%2216%22 y=%2221.5%22 font-size=%2215%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css?v=4" />
+</head>
+<body>
+  <!-- ============ LOGIN ============ -->
+  <section id="login" class="login">
+    <div class="atmosphere" aria-hidden="true"><span></span><span></span><span></span></div>
+    <header class="login-nav">
+      <div class="brand light"><span class="logo">M</span><div><b>Meridian Finance</b><small>powered by Blue Machines</small></div></div>
+      <span class="eyebrow light">AI customer servicing</span>
+    </header>
+    <div class="login-grid">
+      <div class="login-hero">
+        <span class="eyebrow light">Loan &amp; card servicing assistant</span>
+        <h1>Answers to every loan question, in seconds.</h1>
+        <p>Talk or type. Every figure is computed from live account systems and versioned policy, and nothing happens on your account until you confirm it.</p>
+        <div class="hero-tags">
+          <span>Live voice with barge-in</span><span>Deterministic calculators</span><span>Confirm before act</span><span>Cited policy</span>
+        </div>
+      </div>
+      <div class="login-card">
+        <span class="eyebrow">Secure sign-in</span>
+        <h2>Choose a demo customer</h2>
+        <p class="muted">Identity is verified with a one-time password. The assistant can only ever access that customer's records.</p>
+        <div id="personas" class="personas"></div>
+        <label class="otp">One-time password <input id="otp" value="123456" maxlength="6" inputmode="numeric" /></label>
+        <button id="loginBtn" class="primary" disabled>Continue</button>
+        <p id="loginErr" class="error"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <section id="app" class="hidden">
+    <header class="topbar">
+      <div class="brand"><span class="logo">M</span><div><b>Meridian Finance</b><small>powered by Blue Machines</small></div></div>
+      <div class="workflows" id="workflows" title="Workflow packs enabled for this conversation"></div>
+      <div class="spacer"></div>
+      <span id="engineBadge" class="badge"></span>
+      <span id="connBadge" class="badge dot">connecting</span>
+      <button id="opsBtn" class="ghost">Under the hood</button>
+      <div class="user"><span id="userName"></span><button id="logoutBtn" class="ghost small">Sign out</button></div>
+    </header>
+
+    <main class="layout">
+      <aside class="account" id="account">
+        <div class="panel-title">Your accounts <button id="refreshAcc" class="ghost small" title="Refresh">↻</button></div>
+        <div id="accountBody"><div class="skeleton"></div><div class="skeleton"></div></div>
+      </aside>
+
+      <section class="chat">
+        <div id="messages" class="messages"></div>
+        <div id="suggestions" class="suggestions"></div>
+        <div id="voiceBar" class="voicebar hidden">
+          <div class="orb" id="orb"><span></span><span></span><span></span></div>
+          <div class="voice-text">
+            <div id="voiceState" class="voice-state">Listening…</div>
+            <div id="interim" class="interim"></div>
+          </div>
+          <button id="interruptBtn" class="ghost small">Interrupt</button>
+          <button id="voiceOffBtn" class="ghost small">End voice</button>
+        </div>
+        <form id="composer" class="composer">
+          <textarea id="input" rows="1" placeholder="Ask about your EMI, payments, prepayment, foreclosure, card…" autocomplete="off"></textarea>
+          <button type="button" id="micBtn" class="mic" title="Start a live voice conversation">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+          </button>
+          <button type="submit" class="primary send">Send</button>
+        </form>
+        <div class="foot muted">Answers are computed from live account systems and versioned policy. Actions always need your confirmation.</div>
+      </section>
+
+      <aside class="ops hidden" id="ops">
+        <div class="ops-tabs">
+          <button data-tab="trace" class="active">Trace</button>
+          <button data-tab="metrics">Latency</button>
+          <button data-tab="systems">Systems &amp; chaos</button>
+          <button data-tab="audit">Audit</button>
+          <button data-tab="platform">Platform</button>
+        </div>
+        <div class="ops-body">
+          <div data-pane="trace"><div id="traceList"></div><div id="traceDetail"></div></div>
+          <div data-pane="metrics" class="hidden"><div id="metricsBody"></div></div>
+          <div data-pane="systems" class="hidden"><div id="chaosBody"></div><div id="healthBody"></div></div>
+          <div data-pane="audit" class="hidden"><div id="auditBody"></div></div>
+          <div data-pane="platform" class="hidden"><div id="platformBody"></div></div>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <script src="/voice.js?v=4"></script>
+  <script src="/app.js?v=4"></script>
+</body>
+</html>
